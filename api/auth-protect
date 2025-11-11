@@ -1,0 +1,21 @@
+# Auth Protection Snippet
+# Import this into any route that requires authentication
+# Usage: import /path/to/my-custom-auth/api/auth-protect
+
+reverse_proxy 0.0.0.0:3024 {
+    method GET
+    header_up X-Forwarded-Method {method}
+    header_up X-Forwarded-Uri "{http.request.orig_uri}"
+    header_up X-User-Email "{http.reverse_proxy.header.X-User-Email}"
+    header_down X-User-Email "{http.reverse_proxy.header.X-User-Email}"
+    @good status 2xx
+    handle_response @good {
+        # Continue to the protected route
+    }
+    @bad status 4xx 5xx
+    handle_response @bad {
+        header Location "/login?back={http.request.orig_uri}"
+        respond "Redirecting to login..." 302
+    }
+}
+

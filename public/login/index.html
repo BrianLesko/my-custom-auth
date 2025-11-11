@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - Your Site Name</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.0.0-beta.2/daisyui.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body>
+    <!-- DaisyUI Modal (initially closed) -->
+    <input type="checkbox" id="forbiddenModal" class="modal-toggle" />
+    <div class="modal">
+      <div class="modal-box">
+        <h3 class="font-bold text-lg">Access Denied</h3>
+        <p class="py-4" id="forbiddenModalMessage">You do not have permission to access this resource.</p>
+        <div class="modal-action">
+          <!-- Primary button that leads back to the root -->
+          <a href="/" class="btn btn-primary">Go to Homepage</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50" style="backdrop-filter: blur(4px)">
+      <div class="bg-white rounded-3xl max-w-md w-full mx-4 relative overflow-hidden">
+        <!-- Header with border -->
+        <div class="px-6 pt-3 pb-3 border-b border-gray-200">
+          <h2 class="text-2xl font-bold text-gray-900">Need help?</h2>
+          <!-- Close button -->
+          <button onclick="closeHelpModal()" class="absolute top-3 right-6 text-gray-400 hover:text-gray-600">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal content -->
+        <div class="px-6 py-4">
+          <p class="text-gray-600 mb-4">Having trouble signing in? We're here to help!</p>
+
+          <!-- Email support button -->
+          <a
+            href="mailto:support@textwork.co"
+            class="btn w-full text-white bg-black border-0 rounded-xl h-12 flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+              <path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z" />
+              <path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z" />
+            </svg>
+            Email support
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pricing Modal -->
+    <div
+      id="pricingModal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50"
+      style="backdrop-filter: blur(4px); overflow-y: auto"
+    >
+      <div class="bg-white rounded-3xl max-w-5xl w-full mx-4 my-8 relative overflow-hidden">
+        <!-- Header with border -->
+        <div class="px-6 pt-6 pb-4 border-b border-gray-200">
+          <h2 class="text-2xl font-bold text-gray-900 text-center">Pick a pricing tier to discover the power of text based work reporting.</h2>
+          <!-- Close button -->
+          <button onclick="closePricingModal()" class="absolute top-6 right-6 text-gray-400 hover:text-gray-600">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal content - pricing will be loaded here -->
+        <div id="pricingModalContent" class="px-6 py-6 overflow-y-auto" style="max-height: calc(90vh - 150px)">
+          <div class="flex items-center justify-center py-12">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login Page -->
+    <div class="min-h-screen lg:grid lg:grid-cols-2">
+      <!-- Left (Image) Side -->
+      <div class="lg:relative hidden bg-muted lg:block">
+        <img src="/auth/bg.jpg" alt="Image" class="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale" />
+      </div>
+
+      <!-- Right Side (Form) -->
+      <div class="flex flex-col items-center justify-center p-6 lg:p-12 bg-gray-50">
+        <!-- Branded Login Card -->
+        <div class="bg-white rounded-3xl p-6 lg:p-12 shadow-none lg:shadow-md max-w-[480px] w-full" id="loginContentArea">
+          <!-- Brand Logo -->
+          <div class="mb-4">
+            <img src="https://textwork.co/media/logo.svg" alt="TextWork" class="h-12 rounded-lg" />
+          </div>
+
+          <!-- Welcome Heading -->
+          <div class="mb-8 opacity-95">
+            <h1 class="text-3xl font-bold text-gray-900 mb-3">Welcome to TextWork</h1>
+            <p class="text-base text-gray-600">Create an account to discover the power of text based work reporting.</p>
+          </div>
+
+          <!-- Login Form -->
+          <form id="loginForm" class="space-y-4">
+            <!-- Email Input -->
+            <div>
+              <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+              <input
+                type="email"
+                id="username"
+                placeholder="zuck@meta.com"
+                class="input input-bordered w-full bg-white text-gray-900 placeholder:text-gray-400 rounded-xl border-opacity-30 h-12 focus:outline-none focus:border-gray-500 focus:shadow-none"
+                required
+              />
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn w-full text-white bg-black border-0 hover:opacity-90 transition-opacity rounded-xl h-12">
+              Sign in with email
+            </button>
+          </form>
+        </div>
+
+        <!-- Footer Text (below card) -->
+        <div class="mt-6 text-center max-w-md opacity-60">
+          <p class="text-sm text-gray-600">
+            By signing up, you agree to our
+            <a href="/terms" class="hover:underline">Terms of Service</a>.
+          </p>
+          <p class="mt-1 text-sm text-gray-600">
+            <a href="#" onclick="event.preventDefault(); openHelpModal();" class="hover:underline">Need help?</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Help Modal functions
+      function openHelpModal() {
+        const modal = document.getElementById("helpModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeHelpModal() {
+        const modal = document.getElementById("helpModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      // Close modal when clicking outside
+      document.getElementById("helpModal")?.addEventListener("click", function (e) {
+        if (e.target === this) {
+          closeHelpModal();
+        }
+      });
+
+      // Pricing Modal functions
+      async function openPricingModal() {
+        const modal = document.getElementById("pricingModal");
+        const content = document.getElementById("pricingModalContent");
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        // Only fetch if not already loaded
+        if (content.innerHTML.includes("animate-spin")) {
+          fetch("/pricing/")
+            .then((r) => r.text())
+            .then((html) => {
+              content.innerHTML = html;
+            })
+            .catch((error) => {
+              content.innerHTML = '<p class="text-center text-gray-600 py-12">Failed to load pricing information. Please try again later.</p>';
+            });
+        }
+      }
+
+      function closePricingModal() {
+        const modal = document.getElementById("pricingModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      // Close pricing modal when clicking outside
+      document.getElementById("pricingModal")?.addEventListener("click", function (e) {
+        if (e.target === this) {
+          closePricingModal();
+        }
+      });
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const backParam = urlParams.get("back") || "/";
+
+      const loginContentArea = document.getElementById("loginContentArea");
+      const form = document.getElementById("loginForm");
+
+      // Check if user is already authenticated and redirect to dashboard
+      (async function checkAuthAndRedirect() {
+        try {
+          const response = await fetch("/api/auth/verify", {
+            method: "GET",
+            credentials: "include", // Include cookies
+          });
+
+          if (response.ok) {
+            // User is already authenticated, redirect to dashboard
+            window.location.href = "/dashboard/";
+          }
+          // If not authenticated (401, etc.), stay on login page
+        } catch (err) {
+          // If there's an error, just stay on the login page
+          console.log("Auth check failed, showing login form");
+        }
+      })();
+
+      let toastTimeout;
+      function showToast(message, type = "success", duration = 3500) {
+        const toastElement = document.getElementById("toast-notification");
+        const toastMessageElement = document.getElementById("toast-message");
+
+        if (toastElement && toastMessageElement) {
+          // Reset classes for styling and visibility
+          toastElement.classList.remove("alert-success", "alert-error", "alert-info", "hidden", "opacity-0", "scale-95");
+          toastElement.classList.add("opacity-100", "scale-100"); // Make visible
+
+          // Apply type-specific styling and icon
+          if (type === "error") {
+            toastElement.classList.add("alert-error");
+            toastMessageElement.textContent = "❌ " + message;
+          } else if (type === "success") {
+            toastElement.classList.add("alert-success");
+            toastMessageElement.textContent = "✅ " + message;
+          } else {
+            // Default/Info (though not explicitly used in login, good to have)
+            toastElement.classList.add("alert-info");
+            toastMessageElement.textContent = "ℹ️ " + message;
+          }
+
+          // Clear existing timeout if any
+          if (toastTimeout) clearTimeout(toastTimeout);
+
+          // Set timeout to hide the toast
+          toastTimeout = setTimeout(() => {
+            toastElement.classList.remove("opacity-100", "scale-100");
+            toastElement.classList.add("opacity-0", "scale-95");
+            // Add 'hidden' class after transition completes
+            setTimeout(() => toastElement.classList.add("hidden"), 300);
+          }, duration);
+        }
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const username = document.getElementById("username").value;
+
+        try {
+          const response = await fetch("/api/auth/send-email-login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: username }),
+          });
+
+          if (response.ok) {
+            const successMessage = `
+              <!-- Logo and Brand -->
+              <div class="flex items-center justify-center gap-3 mb-6">
+                <img src="https://textwork.co/media/logo.svg" alt="TextWork" class="h-8 rounded-lg" />
+                <span class="text-2xl font-bold text-gray-900">TextWork</span>
+              </div>
+
+              <!-- Divider (full width) -->
+              <div class="border-t border-gray-200 opacity-50 mb-8" style="margin-left: -48px; margin-right: -48px;"></div>
+
+              <!-- Success Message -->
+              <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-gray-900 mb-6">Magic Link Sent ✨</h1>
+                <p class="text-lg text-gray-600">
+                  Check your inbox for <span class="text-gray-600 opacity-90">${username}</span> and click the link to sign in!
+                </p>
+              </div>
+
+              <!-- Open Email Button -->
+              <a
+                href="https://mail.google.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn w-full text-white bg-black border-0 rounded-xl h-12 flex items-center justify-center gap-2 hover:bg-gray-800 transition-colors"
+              >
+                Open Email Inbox
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
+                  <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" />
+                </svg>
+              </a>
+            `;
+
+            // Add back button above the card
+            const parentContainer = loginContentArea.parentElement;
+
+            // Create wrapper div to align with card
+            const buttonWrapper = document.createElement("div");
+            buttonWrapper.className = "w-full max-w-[480px] mb-6";
+            buttonWrapper.id = "back-button-wrapper";
+
+            const backButton = document.createElement("a");
+            backButton.href = "#";
+            backButton.onclick = (e) => {
+              e.preventDefault();
+              window.location.reload();
+            };
+            backButton.className =
+              "inline-flex items-center gap-2 text-gray-700 hover:text-gray-900 hover:bg-gray-50 font-medium transition-colors bg-white border border-gray-200 rounded-xl px-4 py-1.5 w-fit text-sm";
+            backButton.innerHTML = `
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
+                <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
+              </svg>
+              Sign in
+            `;
+
+            buttonWrapper.appendChild(backButton);
+
+            // Insert back button wrapper before the card if it doesn't already exist
+            if (!document.getElementById("back-button-wrapper")) {
+              parentContainer.insertBefore(buttonWrapper, loginContentArea);
+            }
+
+            loginContentArea.innerHTML = successMessage;
+
+            // Add footer text below the card
+            const footerText = document.createElement("p");
+            footerText.id = "magic-link-footer";
+            footerText.className = "text-sm text-gray-600 text-center mt-6 opacity-60";
+            footerText.innerHTML = 'Check spam, just in case. If you need help, <a href="mailto:support@textwork.co" class="hover:underline">email me</a>';
+
+            // Find the existing footer div and replace it, or insert after card
+            const existingFooter = parentContainer.querySelector(".mt-6.text-center.max-w-md");
+            if (existingFooter) {
+              existingFooter.replaceWith(footerText);
+            } else {
+              const nextSibling = loginContentArea.nextElementSibling;
+              if (nextSibling) {
+                parentContainer.insertBefore(footerText, nextSibling);
+              } else {
+                parentContainer.appendChild(footerText);
+              }
+            }
+            // No toast for success here as the content area is replaced.
+          } else {
+            const serverMessage = await response.text();
+            let displayMessage = serverMessage;
+            try {
+              const jsonError = JSON.parse(serverMessage);
+              if (jsonError && jsonError.error) {
+                displayMessage = jsonError.error;
+              }
+            } catch (e) {
+              // Not a JSON error, use raw serverMessage
+            }
+
+            // Check if the error is "Email not found" and redirect to pricing page
+            if (displayMessage.toLowerCase().includes("email not found") || displayMessage.toLowerCase().includes("not found")) {
+              window.location.href = "/#pricing";
+            } else {
+              showToast("Login failed: " + displayMessage, "error");
+            }
+          }
+        } catch (err) {
+          showToast("Error: " + err.message, "error");
+        }
+      });
+      // Forbidden message:
+      if (urlParams.get("forbidden") === "1") {
+        // If we have a path param, display it inside the modal message
+        const path = urlParams.get("path") || "/";
+        document.getElementById("forbiddenModalMessage").textContent = `You do not have permission to access "${path}".`;
+
+        // Open the modal by checking its toggle
+        document.getElementById("forbiddenModal").checked = true;
+      }
+    </script>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast-notification"
+      role="alert"
+      class="alert text-base-content fixed top-0 left-1/2 transform -translate-x-1/2 px-6 py-3 mt-6 rounded-3xl shadow-xl text-sm font-medium z-[9999] w-auto max-w-md hidden opacity-0 scale-95 transition-all duration-300 ease-in-out bg-white border border-gray-200"
+    >
+      <span id="toast-message"></span>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+# Authentication API Routes
+# Import this file into your main Caddyfile
+
+handle_path /api/auth/send-email-login* {
+  header "Access-Control-Allow-Origin" "https://your-domain.com"
+	header "Access-Control-Allow-Methods" "POST, OPTIONS"
+	header "Access-Control-Allow-Headers" "*"
+  reverse_proxy 0.0.0.0:3004
+}
+handle_path /api/auth/handle-magic-link* {
+  header "Access-Control-Allow-Origin" "https://your-domain.com"
+	header "Access-Control-Allow-Methods" "GET"
+	header "Access-Control-Allow-Headers" "*"
+  reverse_proxy 0.0.0.0:3005
+}
+handle_path /api/auth/logout* {
+  header "Access-Control-Allow-Origin" "https://your-domain.com"
+	header "Access-Control-Allow-Methods" "POST, OPTIONS"
+	header "Access-Control-Allow-Headers" "*"
+  reverse_proxy 0.0.0.0:3011
+}
+handle_path /api/auth/verify* {
+  reverse_proxy 0.0.0.0:3024
+}
+

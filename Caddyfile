@@ -1,0 +1,11 @@
+# Main Caddyfile for Custom Auth System
+# Replace "your-domain.com" with your actual domain
+
+your-domain.com {
+	tls {
+      dns cloudflare {env.CLOUDFLARE_AUTH_TOKEN}
+   }
+	import /full/path/to/my-custom-auth/public/Caddyfile
+	import /full/path/to/my-custom-auth/api/Caddyfile
+}
+

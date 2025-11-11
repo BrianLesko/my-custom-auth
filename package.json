@@ -1,0 +1,19 @@
+{
+  "name": "my-custom-auth",
+  "version": "1.0.0",
+  "description": "Reusable JWT Magic Link Authentication System",
+  "author": "Brian Lesko",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "node-fetch": "^3.3.2",
+    "rate-limiter-flexible": "^7.1.1",
+    "sqlite3": "^5.1.7"
+  },
+  "scripts": {
+    "send-email-login": "node api/auth/send-email-login/server.js",
+    "handle-magic-link": "node api/auth/handle-magic-link/server.js",
+    "logout": "node api/auth/logout/server.js"
+  }
+}

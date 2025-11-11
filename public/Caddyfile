@@ -1,0 +1,14 @@
+root * /full/path/to/my-custom-auth/public
+rewrite /login /login/
+
+# Block access to shell scripts and other sensitive files
+@blocked {
+	path *.sh *.py *.pyc *.log *.env *.key *.pem *.crt *.conf
+	path */.*
+	path */__pycache__/*
+	path */myenv/*
+}
+respond @blocked 403
+
+file_server
+
