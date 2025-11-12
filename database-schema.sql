@@ -53,3 +53,5 @@ VALUES ('customer-001', 'user@example.com', 'Test User', 1);
 INSERT OR IGNORE INTO customers (customer_id, email, name, has_access) 
 VALUES ('customer-002', 'noaccess@example.com', 'No Access User', 0);
 
+
+
